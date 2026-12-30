@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.YossefElgeheni/gcc-merchant-kyb-verifier",
+  "title": "GCC Merchant KYB Verifier & Trust Score (MCP)",
+  "description": "Verify Saudi & GCC e-commerce stores live: SBC certificate, CR / Unified 700, ZATCA VAT, UAE TRN, platform, BNPL gateways, TLS SSL, DNS MX -> deterministic 0-100 kyb_trust_score.",
+  "version": "1.0.0",
+  "websiteUrl": "https://github.com/YossefElgeheni/apify-gcc-merchant-kyb-verifier",
+  "repository": {
+    "url": "https://github.com/YossefElgeheni/apify-gcc-merchant-kyb-verifier",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://elgeheni--gcc-merchant-kyb-verifier.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <YOUR_APIFY_TOKEN>",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
