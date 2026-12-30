@@ -21,6 +21,7 @@
     "urlField": {
       "title": "URL Field Name",
       "type": "string",
+      "description": "Field name containing the store URL in each Input Dataset item.",
       "editor": "textfield",
       "default": "url"
     },
@@ -33,6 +34,7 @@
     "maxStores": {
       "title": "Max Stores",
       "type": "integer",
+      "description": "Maximum number of stores to verify per run (free users are capped at 25 stores).",
       "default": 50,
       "minimum": 1,
       "maximum": 2000
@@ -40,11 +42,13 @@
     "useResidentialProxyOnBlock": {
       "title": "Selective Residential Proxy on 403/429",
       "type": "boolean",
+      "description": "Retry once via Apify Residential Proxy only on HTTP 403 or 429.",
       "default": true
     },
     "proxyCountryCode": {
       "title": "Proxy Country Code",
       "type": "string",
+      "description": "Two-letter ISO country code for selective residential proxy fallback (e.g. SA, AE, EG).",
       "editor": "textfield",
       "default": "SA"
     }
