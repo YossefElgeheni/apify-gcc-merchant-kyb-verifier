@@ -1,0 +1,23 @@
+{
+  "actorSpecification": 1,
+  "name": "gcc-merchant-kyb-verifier",
+  "title": "GCC Merchant KYB Verifier & Trust Score (MCP)",
+  "description": "Verify Saudi & GCC online stores live: Saudi Business Center (SBC) certificate, CR / Unified 700, ZATCA VAT, UAE TRN, platform (Salla/Zid/Shopify/WooCommerce/EasyOrders), BNPL gateways (Tabby, Tamara, Mada, Apple Pay, Paymob, Fawry), TLS SSL & DNS MX -> deterministic 0-100 kyb_trust_score + evidence[]. Pay-Per-Event ready.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "usesStandbyMode": true,
+  "webServerSchema": "./web_server_schema.json",
+  "webServerMcpPath": "/mcp",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json",
+    "keyValueStore": "./key_value_store_schema.json"
+  },
+  "minMemoryMbytes": 512,
+  "maxMemoryMbytes": 2048,
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

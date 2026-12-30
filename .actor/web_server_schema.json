@@ -1,0 +1,13 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "GCC Merchant KYB Verifier API & MCP Server",
+    "version": "1.0.0",
+    "description": "Multi-tenant HTTP & MCP endpoint for live GCC merchant KYB trust scoring."
+  },
+  "paths": {
+    "/health": { "get": { "summary": "Health Check", "responses": { "200": { "description": "Healthy" } } } },
+    "/v1/verify": { "post": { "summary": "Live GCC Merchant KYB Check", "responses": { "200": { "description": "KYB JSON" } } } },
+    "/mcp": { "post": { "summary": "Streamable HTTP MCP Endpoint", "responses": { "200": { "description": "JSON-RPC 2.0" } } } }
+  }
+}

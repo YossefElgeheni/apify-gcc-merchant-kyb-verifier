@@ -1,0 +1,56 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "url": { "type": "string", "title": "Store URL", "description": "Input storefront URL.", "examples": ["https://example-store.sa"] },
+      "canonical_url": { "type": "string", "title": "Canonical URL", "description": "Normalized URL without tracking params.", "examples": ["https://example-store.sa/"] },
+      "store_domain": { "type": "string", "title": "Store Domain", "description": "Normalized hostname.", "examples": ["example-store.sa"] },
+      "platform": { "type": "string", "title": "Platform", "description": "salla, zid, shopify, woocommerce, easyorders, magento, or unknown.", "examples": ["salla"] },
+      "sbc_certificate_id": { "type": ["string", "null"], "title": "SBC Certificate ID", "description": "Extracted Saudi Business Center certificate ID.", "examples": ["0000123456"] },
+      "sbc_certificate_url": { "type": ["string", "null"], "title": "SBC Certificate URL", "description": "Detected eauthenticate.saudibusiness.gov.sa URL.", "examples": ["https://eauthenticate.saudibusiness.gov.sa/certificate-details/0000123456"] },
+      "sbc_verified": { "type": "boolean", "title": "SBC Verified", "description": "Whether an active SBC certificate was confirmed live.", "examples": [true] },
+      "cr_number": { "type": ["string", "null"], "title": "CR Number", "description": "Detected 10-digit Saudi Commercial Registration number.", "examples": ["1010123456"] },
+      "unified_700_number": { "type": ["string", "null"], "title": "Unified 700 Number", "description": "Detected Saudi Unified National Number starting with 700.", "examples": ["7001234567"] },
+      "zatca_vat_number": { "type": ["string", "null"], "title": "ZATCA VAT Number", "description": "Detected 15-digit Saudi VAT number (3xxxxxxxxxxxxx3).", "examples": ["300123456700003"] },
+      "uae_trn_number": { "type": ["string", "null"], "title": "UAE TRN Number", "description": "Detected 15-digit UAE Tax Registration Number (100xxxxxxxxxxxx).", "examples": ["100123456789003"] },
+      "bnpl_gateways": { "type": "array", "title": "BNPL & Payment Gateways", "description": "Detected payment/BNPL providers.", "items": { "type": "string" }, "examples": [["Tabby", "Tamara", "Mada", "Apple Pay"]] },
+      "marketing_pixels": { "type": "array", "title": "Marketing Pixels", "description": "Detected ad/analytics trackers.", "items": { "type": "string" }, "examples": [["Meta Pixel", "TikTok Pixel"]] },
+      "ssl_valid": { "type": "boolean", "title": "SSL Valid", "description": "Whether TLS certificate is valid and unexpired.", "examples": [true] },
+      "ssl_issuer": { "type": ["string", "null"], "title": "SSL Issuer", "description": "Certificate authority name.", "examples": ["Let's Encrypt"] },
+      "ssl_days_remaining": { "type": ["number", "null"], "title": "SSL Days Remaining", "description": "Days until TLS certificate expiry.", "examples": [64] },
+      "has_mx_records": { "type": "boolean", "title": "Has MX Records", "description": "Whether the domain has active email MX DNS records.", "examples": [true] },
+      "has_return_policy": { "type": "boolean", "title": "Has Return Policy", "description": "Detected return/refund policy page or link.", "examples": [true] },
+      "has_privacy_policy": { "type": "boolean", "title": "Has Privacy Policy", "description": "Detected privacy policy page or link.", "examples": [true] },
+      "kyb_trust_score": { "type": "number", "title": "KYB Trust Score (0-100)", "description": "Deterministic merchant trust score from 0 to 100.", "examples": [88] },
+      "risk_level": { "type": "string", "title": "Risk Level", "description": "low (>=70), medium (40-69), or high (<40).", "examples": ["low"] },
+      "evidence": { "type": "array", "title": "Evidence Signals", "description": "List of exact verification signals contributing to kyb_trust_score.", "items": { "type": "string" }, "examples": [["ssl_valid:+15", "has_mx:+10", "sbc_link:+15"]] },
+      "status": { "type": "string", "title": "Status", "description": "verified, partial, not_found, blocked_waf, rate_limited, site_changed, or invalid_input.", "examples": ["verified"] },
+      "charged": { "type": "boolean", "title": "Charged", "description": "Whether a Pay-Per-Event charge was applied.", "examples": [true] },
+      "verified_at": { "type": "string", "title": "Verified At (UTC)", "description": "ISO 8601 UTC timestamp.", "examples": ["2026-12-30T15:00:00.000Z"] }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "GCC KYB Verification Overview",
+      "transformation": {
+        "fields": ["store_domain", "platform", "kyb_trust_score", "risk_level", "sbc_verified", "cr_number", "zatca_vat_number", "bnpl_gateways", "ssl_valid", "status"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "store_domain": { "label": "Domain", "format": "text" },
+          "platform": { "label": "Platform", "format": "text" },
+          "kyb_trust_score": { "label": "Trust Score", "format": "number" },
+          "risk_level": { "label": "Risk", "format": "text" },
+          "sbc_verified": { "label": "SBC", "format": "boolean" },
+          "cr_number": { "label": "CR", "format": "text" },
+          "zatca_vat_number": { "label": "ZATCA VAT", "format": "text" },
+          "bnpl_gateways": { "label": "BNPL", "format": "array" },
+          "ssl_valid": { "label": "SSL", "format": "boolean" },
+          "status": { "label": "Status", "format": "text" }
+        }
+      }
+    }
+  }
+}

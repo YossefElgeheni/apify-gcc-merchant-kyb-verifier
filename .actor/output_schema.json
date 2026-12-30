@@ -1,0 +1,10 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "GCC Merchant KYB Verifier Output",
+  "description": "Verified merchant KYB records, trust scores, evidence arrays, and free RUN_SUMMARY.",
+  "properties": {
+    "overview": { "type": "string", "title": "KYB Overview Table", "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview" },
+    "dataset": { "type": "string", "title": "Full Dataset (JSON/CSV)", "template": "{{links.apiDefaultDatasetUrl}}/items" },
+    "runSummary": { "type": "string", "title": "Run Summary (Free)", "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_SUMMARY" }
+  }
+}

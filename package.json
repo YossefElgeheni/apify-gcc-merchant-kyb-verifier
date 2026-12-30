@@ -1,0 +1,21 @@
+{
+  "name": "gcc-merchant-kyb-verifier",
+  "version": "1.0.0",
+  "description": "Dual-mode (Batch + Multi-Tenant MCP Server Actor) GCC Merchant KYB Verifier: SBC certificate, CR/700, ZATCA VAT, UAE TRN, platform, BNPL gateways, TLS/MX, deterministic 0-100 trust score.",
+  "type": "module",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node test/test_kyb.js"
+  },
+  "dependencies": {
+    "@crawlee/impit-client": "^4.0.2",
+    "apify": "^4.0.0",
+    "crawlee": "^4.0.2"
+  },
+  "overrides": {
+    "@crawlee/core": "$crawlee",
+    "@crawlee/types": "$crawlee",
+    "@crawlee/utils": "$crawlee"
+  }
+}
